@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | WasteWise</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%BB%3C/text%3E%3C/svg%3E">
+  <script src="nav.js" defer></script>
+</head>
+<body data-needs-backend>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">&#9851;&#65039; <span>WasteWise</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776; Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn Segregation</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="ai.html">AI Identifier</a>
+      <a href="dashboard.html">Impact Dashboard</a>
+      <a href="centres.html">Find Disposal Centre</a>
+      <a href="contact.html" class="active" aria-current="page">Contact Us</a>
+      <a href="login.html" class="logout">Logout</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Contact Us</h1>
+      <p>Have a question or suggestion about WasteWise?</p>
+    </header>
+
+    <section class="content-card">
+      <form id="contactForm" novalidate>
+        <label for="name">Your Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="nameError" required>
+        <p class="field-error" id="nameError" role="alert"></p>
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="emailError" required>
+        <p class="field-error" id="emailError" role="alert"></p>
+
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" maxlength="120" aria-describedby="subjectError" required>
+        <p class="field-error" id="subjectError" role="alert"></p>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" maxlength="2000" aria-describedby="messageError messageCount" required></textarea>
+        <span class="char-count" id="messageCount">0 / 2000</span>
+        <p class="field-error" id="messageError" role="alert"></p>
+
+        <button class="primary" type="submit" id="submitBtn">Submit Message</button>
+        <p id="formMessage" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- WASTEWISE FOOTER (same on every page) -->
+  <footer class="ww-footer">
+    <div class="ww-footer-grid">
+
+      <div class="ww-footer-about">
+        <a href="index.html" class="ww-footer-logo">&#9851; WasteWise</a>
+        <p>Making waste management smarter and more sustainable for a cleaner, greener future.</p>
+        <span class="ww-footer-tag">Small Actions. Big Impact.</span>
+      </div>
+
+      <div class="ww-footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn Segregation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="ai.html">AI Identifier</a>
+        <a href="dashboard.html">Impact Dashboard</a>
+        <a href="centres.html">Find Disposal Centre</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="ww-footer-contact">
+        <h3>Contact Us</h3>
+        <p><span>&#9993;</span> Get in touch through our Contact Us page.</p>
+        <a href="contact.html" class="ww-contact-link">Send Us a Message &rarr;</a>
+      </div>
+
+      <div class="ww-footer-social">
+        <h3>Follow Our Mission</h3>
+        <p>Stay inspired to make our planet cleaner.</p>
+        <div class="ww-social-icons">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        </div>
+        <h4>Join the Green Movement</h4>
+        <p class="ww-newsletter-note">Test your knowledge with the quiz and learn how to segregate waste correctly.</p>
+        <a href="quiz.html" class="ww-newsletter-btn">Take the Quiz &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="ww-footer-bottom">
+      <p>&copy; 2026 WasteWise. All rights reserved.</p>
+      <p>Designed for a cleaner and greener future <span>&#9829;</span></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>

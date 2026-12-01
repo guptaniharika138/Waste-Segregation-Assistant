@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segregation Quiz | WasteWise</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="quiz.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%BB%3C/text%3E%3C/svg%3E">
+  <script src="nav.js" defer></script>
+</head>
+<body class="ai-page quiz-page">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">&#9851;&#65039; <span>WasteWise</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776; Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn Segregation</a>
+      <a href="quiz.html" class="active" aria-current="page">Quiz</a>
+      <a href="ai.html">AI Identifier</a>
+      <a href="dashboard.html">Impact Dashboard</a>
+      <a href="centres.html">Find Disposal Centre</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="login.html" class="logout">Logout</a>
+    </div>
+  </nav>
+
+  <main class="ai-main qz-main">
+    <header class="ai-hero">
+      <h1>Test Your<br><span>Sorting Skills.</span></h1>
+      <p>Ten quick questions on wet, dry, e-waste and hazardous waste. Get instant feedback, see your score and learn the right answer to every question.</p>
+    </header>
+
+    <section class="ai-scan qz-panel" id="quizApp" aria-label="Waste segregation quiz">
+
+      <!-- 1. Start screen -->
+      <div id="introScreen" class="qz-screen">
+        <ul class="ai-chips" aria-label="Topics covered">
+          <li data-cat="wet">Wet Waste</li>
+          <li data-cat="dry">Dry Waste</li>
+          <li data-cat="ewaste">E-waste</li>
+          <li data-cat="hazard">Hazardous Waste</li>
+        </ul>
+        <ul class="qz-facts">
+          <li><strong>10</strong><span>random questions</span></li>
+          <li><strong>4</strong><span>choices each</span></li>
+          <li><strong>Instant</strong><span>feedback</span></li>
+        </ul>
+        <p class="qz-best" id="bestScore" hidden></p>
+        <button type="button" class="ai-go qz-start" id="startBtn">Start Quiz</button>
+      </div>
+
+      <!-- 2. Question screen -->
+      <div id="questionScreen" class="qz-screen" hidden>
+        <div class="qz-top">
+          <span class="qz-count">Question <strong id="qNum">1</strong> of <strong id="qTotal">10</strong></span>
+          <span class="qz-score">Score: <strong id="liveScore">0</strong></span>
+        </div>
+        <div class="qz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+          <div class="qz-progress-fill" id="progressFill"></div>
+        </div>
+
+        <span class="qz-topic" id="qTopic"></span>
+        <h2 class="qz-question" id="questionText" tabindex="-1"></h2>
+        <div class="qz-options" id="options" role="group" aria-labelledby="questionText"></div>
+
+        <div class="qz-feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+        <button type="button" class="ai-go qz-next" id="nextBtn" hidden>Next question</button>
+        <p class="ai-hint qz-keys">Tip: press 1&ndash;4 to choose an answer.</p>
+      </div>
+
+      <!-- 3. Result screen -->
+      <div id="resultScreen" class="qz-screen" hidden>
+        <div class="qz-result-top">
+          <div class="qz-ring" id="ring" style="--pct:0">
+            <div class="qz-ring-inner"><strong id="finalScore">0/10</strong><span id="finalPct">0%</span></div>
+          </div>
+          <div class="qz-result-text">
+            <h2 id="resultTitle" tabindex="-1">Your result</h2>
+            <p id="resultMessage"></p>
+            <p class="qz-best" id="resultBest"></p>
+          </div>
+        </div>
+
+        <h3 class="qz-h3">How you did by topic</h3>
+        <ul class="qz-topics" id="topicBreakdown"></ul>
+
+        <h3 class="qz-h3">Review your answers</h3>
+        <ol class="qz-review" id="reviewList"></ol>
+
+        <div class="qz-actions">
+          <button type="button" class="ai-go" id="retryBtn">Try again with new questions</button>
+          <a class="ai-soft" href="learn.html">Learn segregation</a>
+          <a class="ai-ghost" href="ai.html">Try the AI Identifier</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WASTEWISE FOOTER (same on every page) -->
+  <footer class="ww-footer">
+    <div class="ww-footer-grid">
+
+      <div class="ww-footer-about">
+        <a href="index.html" class="ww-footer-logo">&#9851; WasteWise</a>
+        <p>Making waste management smarter and more sustainable for a cleaner, greener future.</p>
+        <span class="ww-footer-tag">Small Actions. Big Impact.</span>
+      </div>
+
+      <div class="ww-footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn Segregation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="ai.html">AI Identifier</a>
+        <a href="dashboard.html">Impact Dashboard</a>
+        <a href="centres.html">Find Disposal Centre</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="ww-footer-contact">
+        <h3>Contact Us</h3>
+        <p><span>&#9993;</span> Get in touch through our Contact Us page.</p>
+        <a href="contact.html" class="ww-contact-link">Send Us a Message &rarr;</a>
+      </div>
+
+      <div class="ww-footer-social">
+        <h3>Follow Our Mission</h3>
+        <p>Stay inspired to make our planet cleaner.</p>
+        <div class="ww-social-icons">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        </div>
+        <h4>Join the Green Movement</h4>
+        <p class="ww-newsletter-note">Test your knowledge with the quiz and learn how to segregate waste correctly.</p>
+        <a href="quiz.html" class="ww-newsletter-btn">Take the Quiz &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="ww-footer-bottom">
+      <p>&copy; 2026 WasteWise. All rights reserved.</p>
+      <p>Designed for a cleaner and greener future <span>&#9829;</span></p>
+    </div>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

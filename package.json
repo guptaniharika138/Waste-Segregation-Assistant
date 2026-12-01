@@ -1,0 +1,16 @@
+{
+  "name": "wastewise-backend",
+  "version": "1.0.0",
+  "description": "WasteWise Impact Dashboard API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "backup": "node scripts/backup.js",
+    "export": "node scripts/export-csv.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,181 @@
+/* Disposal-centre page. Builds on ai.css (same Jet Black / Cerulean / Neon Rose theme). */
+
+.centres-page .cn-main { width: min(1040px, 100%); }
+
+/* Search bar */
+.cn-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  background: #0A0C10;
+  border: 1px solid #007BA788;
+  border-radius: 99px;
+  box-shadow: 0 0 28px #007BA733;
+}
+.cn-bar input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 12px 4px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+  font-size: 17px;
+}
+.cn-bar input::placeholder { color: var(--ai-muted); opacity: 1; }
+.cn-bar:focus-within { border-color: var(--ai-rose); box-shadow: 0 0 28px #FF2D9533; }
+
+.cn-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.cn-radius { display: inline-flex; align-items: center; gap: 8px; color: var(--ai-muted); font-size: 15px; }
+.cn-radius select {
+  width: auto;
+  margin: 0;
+  padding: 9px 14px;
+  color: #fff;
+  background: #12161D;
+  border: 1px solid var(--ai-line);
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.cn-radius select:focus-visible { outline: 2px solid var(--ai-rose); outline-offset: 2px; }
+
+#mapMessage[data-state="error"] { color: #FF7DB8; }
+#mapMessage[data-state="loading"]::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border: 2px solid #007BA766;
+  border-top-color: var(--ai-rose);
+  border-radius: 50%;
+  animation: cn-spin 0.8s linear infinite;
+}
+@keyframes cn-spin { to { transform: rotate(360deg); } }
+
+/* Map */
+.cn-map-card { isolation: isolate; padding: 14px; margin-bottom: 22px; }
+.centres-page #map { height: 460px; margin: 0; border-radius: 20px; }
+
+/* Dark map look: invert OSM tiles only (markers and popups are unaffected) */
+.centres-page .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.7); }
+.centres-page .leaflet-control-attribution { color: var(--ai-muted); background: #0A0C10CC; }
+.centres-page .leaflet-control-attribution a { color: var(--ai-blue-bright); }
+.centres-page .leaflet-popup-content-wrapper { color: #E6EBF2; background: #12161D; border: 1px solid #007BA788; border-radius: 16px; }
+.centres-page .leaflet-popup-tip { background: #12161D; }
+.centres-page .leaflet-popup-content { margin: 14px 16px; font-family: inherit; line-height: 1.5; }
+.centres-page .leaflet-container a.leaflet-popup-close-button { color: var(--ai-muted); }
+
+.cn-popup h3 { margin: 0 0 4px; font-size: 17px; color: #fff; }
+.cn-popup p { margin: 0 0 8px; color: #C5CEDB; font-size: 13px; }
+.cn-popup p strong { color: #fff; }
+.cn-popup .cn-popup-type { color: var(--ai-blue-bright); font-weight: 700; }
+.cn-popup .cn-popup-demo { color: #FF8CC2; font-weight: 800; letter-spacing: .02em; }
+.cn-popup a { color: var(--ai-blue-bright); font-weight: 700; }
+.cn-popup a.cn-popup-btn {
+  display: inline-block; margin-top: 4px; padding: 9px 16px; color: #fff;
+  background: linear-gradient(100deg, var(--ai-blue), var(--ai-rose));
+  border-radius: 10px; font-size: 14px; text-decoration: none;
+}
+.cn-popup a.cn-popup-btn:hover { filter: brightness(1.15); }
+
+/* Teardrop map pins */
+.centres-page .cn-pin { background: none; border: 0; }
+.cn-pin span {
+  position: relative; display: block; width: 30px; height: 30px;
+  background: var(--c); border: 3px solid #fff; border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg); box-shadow: 0 5px 12px #000A;
+}
+.cn-pin span::after { content: ""; position: absolute; inset: 6px; background: #fff; border-radius: 50%; }
+.cn-pin.is-demo span { border-style: dashed; }
+.cn-pin:hover span, .cn-pin:focus span { filter: brightness(1.2); }
+
+.cn-demo { display: inline-flex; align-items: center; gap: 8px; color: var(--ai-muted); font-size: 14px; cursor: pointer; }
+.cn-demo input { width: auto; margin: 0; accent-color: #FF2D95; }
+.cn-demo small { color: #FF8CC2; }
+.cn-badge-demo { color: #FF8CC2 !important; border-color: #FF2D9588 !important; }
+
+.cn-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 12px 0 2px; padding: 0; list-style: none; color: var(--ai-muted); font-size: 13px; }
+.cn-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.cn-legend li::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-sizing: border-box; }
+.cn-legend li[data-kind="ewaste"]   { --c: #A78BFA; }
+.cn-legend li[data-kind="recycling"]{ --c: #00B9ED; }
+.cn-legend li[data-kind="disposal"] { --c: #FF2D95; }
+.cn-legend li[data-kind="you"]      { --c: #0A0A0A; }
+
+/* Results list */
+.cn-results h2 { margin: 6px 0 16px; font-size: 24px; font-weight: 800; color: #fff; }
+.cn-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+
+.cn-card {
+  --accent: #00B9ED;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #131821, #0C0E12);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, #232A35);
+  border-radius: 24px;
+  box-shadow: 0 14px 40px #00000066;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.cn-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent); }
+.cn-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.cn-card[data-kind="ewaste"]   { --accent: #A78BFA; }
+.cn-card[data-kind="recycling"]{ --accent: #00B9ED; }
+.cn-card[data-kind="disposal"] { --accent: #FF2D95; }
+
+.cn-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cn-card h3 { margin: 0; color: #fff; font-size: 19px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.cn-dist { flex: none; padding: 4px 11px; color: var(--accent); background: #0A0C10; border: 1px solid var(--accent); border-radius: 99px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+
+.cn-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.cn-badge { padding: 3px 10px; color: var(--ai-text); background: #FFFFFF0D; border: 1px solid #FFFFFF1A; border-radius: 99px; font-size: 12px; font-weight: 700; }
+.cn-badge[data-kind="ewaste"]   { color: #C9B8FF; border-color: #A78BFA88; }
+.cn-badge[data-kind="recycling"]{ color: #6FD8FF; border-color: #00B9ED88; }
+.cn-badge[data-kind="disposal"] { color: #FF8CC2; border-color: #FF2D9588; }
+
+.cn-card p { margin: 0; color: #C5CEDB; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.cn-card p.cn-muted { color: var(--ai-muted); }
+.cn-card p strong { color: #fff; font-weight: 600; }
+.cn-card a:not(.ai-go):not(.ai-ghost) { color: var(--ai-blue-bright); font-weight: 600; }
+
+.cn-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+.cn-actions .ai-go { padding: 10px 18px; font-size: 15px; text-decoration: none; }
+.cn-actions .ai-soft,
+.cn-actions .ai-ghost { padding: 9px 16px; font-size: 14px; text-decoration: none; }
+
+.cn-more { display: flex; justify-content: center; margin-top: 18px; }
+.cn-note { margin: 22px 0 4px; text-align: center; color: var(--ai-muted); font-size: 14px; line-height: 1.7; }
+
+.cn-empty { grid-column: 1 / -1; padding: 28px 20px; text-align: center; color: var(--ai-muted); background: #0E1117; border: 1px dashed #007BA766; border-radius: 22px; list-style: none; }
+
+@media (max-width: 760px) {
+  .cn-bar { padding-left: 14px; }
+  .cn-bar .ai-go { padding: 12px 18px; font-size: 15px; }
+  .centres-page #map { height: 340px; }
+  .cn-list { grid-template-columns: 1fr; }
+  .cn-tools { flex-direction: column; align-items: stretch; }
+  .cn-tools .ai-soft { width: 100%; }
+  .cn-radius { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mapMessage[data-state="loading"]::before { animation: none; }
+  .cn-card { transition: none; }
+}

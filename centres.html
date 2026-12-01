@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Disposal Centre | WasteWise</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="centres.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%BB%3C/text%3E%3C/svg%3E">
+  <script src="nav.js" defer></script>
+</head>
+<body class="ai-page centres-page">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">&#9851;&#65039; <span>WasteWise</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776; Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn Segregation</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="ai.html">AI Identifier</a>
+      <a href="dashboard.html">Impact Dashboard</a>
+      <a href="centres.html" class="active" aria-current="page">Find Disposal Centre</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="login.html" class="logout">Logout</a>
+    </div>
+  </nav>
+
+  <main class="ai-main cn-main">
+
+    <header class="ai-hero">
+      <h1>Find Nearby.<br><span>Dispose Right.</span></h1>
+      <p>Search any city or use your location to find recycling and e-waste points on the map, with their address and directions.</p>
+    </header>
+
+    <div class="ai-banner" role="note">
+      <span class="ai-banner-icon" aria-hidden="true">&#9888;&#65039;</span>
+      <p><strong>Call ahead before you travel.</strong> Centres are listed from OpenStreetMap, which volunteers keep up to date. Some places may be missing, closed or have changed what they accept.</p>
+    </div>
+
+    <!-- Search panel -->
+    <section class="ai-scan" aria-label="Search for disposal centres">
+      <form class="cn-bar" id="searchForm" role="search">
+        <span class="ai-bar-icon" aria-hidden="true">&#128269;</span>
+        <input type="search" id="placeSearch" name="place" placeholder="Search a city or area" aria-label="City or area" autocomplete="off" maxlength="120">
+        <button class="ai-go" type="submit" id="searchBtn">Search</button>
+      </form>
+
+      <div class="cn-tools">
+        <button class="ai-soft" id="findCentersBtn" type="button">&#128205; Use my location</button>
+
+        <div class="ai-modes" id="typeFilter" role="group" aria-label="Filter by type">
+          <button type="button" class="ai-pill is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="ai-pill" data-filter="recycling" aria-pressed="false">&#9851;&#65039; Recycling</button>
+          <button type="button" class="ai-pill" data-filter="ewaste" aria-pressed="false">&#128268; E-waste</button>
+        </div>
+
+        <label class="cn-radius" for="radius">Within
+          <select id="radius">
+            <option value="5">5 km</option>
+            <option value="10" selected>10 km</option>
+            <option value="25">25 km</option>
+            <option value="50">50 km</option>
+          </select>
+        </label>
+
+        <label class="cn-demo" for="demoMode" title="Adds clearly marked SAMPLE places so you can preview the design. They are not real.">
+          <input type="checkbox" id="demoMode"> Show demo data <small>(sample, not real)</small>
+        </label>
+      </div>
+
+      <p id="mapMessage" class="ai-message" aria-live="polite" data-state="">Search for a place or allow location access to find centres near you.</p>
+    </section>
+
+    <!-- Map -->
+    <section class="ai-card cn-map-card" aria-label="Map of disposal centres">
+      <div id="map" role="application" aria-label="Map of nearby disposal centres"></div>
+      <ul class="cn-legend" aria-label="Map legend">
+        <li data-kind="ewaste">E-waste</li>
+        <li data-kind="recycling">Recycling</li>
+        <li data-kind="disposal">Waste disposal</li>
+        <li data-kind="you">You / searched place</li>
+      </ul>
+    </section>
+
+    <!-- Results list -->
+    <section class="cn-results" aria-label="Centre list">
+      <h2 id="resultsHeading" hidden></h2>
+      <ul id="centreList" class="cn-list"></ul>
+      <div class="cn-more"><button type="button" class="ai-ghost" id="showMoreBtn" hidden>Show more centres</button></div>
+    </section>
+
+    <p class="cn-note">Map data &copy; OpenStreetMap contributors.
+      Can't find what you need?
+      <a class="ai-link" href="https://www.openstreetmap.org/search?query=recycling%20centre" target="_blank" rel="noopener noreferrer">Search recycling centres on OpenStreetMap &rarr;</a>
+    </p>
+
+  </main>
+
+  <!-- WASTEWISE FOOTER (same on every page) -->
+  <footer class="ww-footer">
+    <div class="ww-footer-grid">
+
+      <div class="ww-footer-about">
+        <a href="index.html" class="ww-footer-logo">&#9851; WasteWise</a>
+        <p>Making waste management smarter and more sustainable for a cleaner, greener future.</p>
+        <span class="ww-footer-tag">Small Actions. Big Impact.</span>
+      </div>
+
+      <div class="ww-footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn Segregation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="ai.html">AI Identifier</a>
+        <a href="dashboard.html">Impact Dashboard</a>
+        <a href="centres.html">Find Disposal Centre</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="ww-footer-contact">
+        <h3>Contact Us</h3>
+        <p><span>&#9993;</span> Get in touch through our Contact Us page.</p>
+        <a href="contact.html" class="ww-contact-link">Send Us a Message &rarr;</a>
+      </div>
+
+      <div class="ww-footer-social">
+        <h3>Follow Our Mission</h3>
+        <p>Stay inspired to make our planet cleaner.</p>
+        <div class="ww-social-icons">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        </div>
+        <h4>Join the Green Movement</h4>
+        <p class="ww-newsletter-note">Test your knowledge with the quiz and learn how to segregate waste correctly.</p>
+        <a href="quiz.html" class="ww-newsletter-btn">Take the Quiz &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="ww-footer-bottom">
+      <p>&copy; 2026 WasteWise. All rights reserved.</p>
+      <p>Designed for a cleaner and greener future <span>&#9829;</span></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="centres.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Identifier | WasteWise</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%BB%3C/text%3E%3C/svg%3E">
+  <script src="nav.js" defer></script>
+</head>
+<body class="ai-page" data-needs-backend>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">&#9851;&#65039; <span>WasteWise</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776; Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn Segregation</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="ai.html" class="active" aria-current="page">AI Identifier</a>
+      <a href="dashboard.html">Impact Dashboard</a>
+      <a href="centres.html">Find Disposal Centre</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="login.html" class="logout">Logout</a>
+    </div>
+  </nav>
+
+  <main class="ai-main">
+
+    <!-- Hero -->
+    <header class="ai-hero">
+      <h1>Scan Smart.<br><span>Sort Right.</span></h1>
+      <p>Upload a photo or point your camera at any item. The AI tells you which bin it belongs in and how to dispose of it safely.</p>
+    </header>
+
+    <!-- Warning banner -->
+    <div class="ai-banner" role="note">
+      <span class="ai-banner-icon" aria-hidden="true">&#9888;&#65039;</span>
+      <p><strong>Heads up:</strong> AI can make mistakes. Double-check batteries, chemicals and sharp items before you dispose of them.</p>
+    </div>
+
+    <!-- Scan panel: upload or live camera -->
+    <section class="ai-scan" aria-label="Scan your waste">
+
+      <div class="ai-bar">
+        <span class="ai-bar-icon" aria-hidden="true">&#128269;</span>
+        <span class="ai-bar-text">Add a waste photo or scan it live</span>
+
+        <div class="ai-modes" role="group" aria-label="Choose input method">
+          <button type="button" class="ai-pill is-active" id="modeUpload" aria-pressed="true">&#128444;&#65039; <span>Upload</span></button>
+          <button type="button" class="ai-pill" id="modeCamera" aria-pressed="false">&#128247; <span>Camera</span></button>
+        </div>
+
+        <button type="button" class="ai-go" id="analyzeBtn">Identify Waste</button>
+        <button type="button" class="ai-go" id="captureBtn" hidden disabled>&#128248; Capture &amp; Identify</button>
+      </div>
+
+      <ul class="ai-chips" aria-label="Categories the AI recognises">
+        <li data-cat="wet">Wet Waste</li>
+        <li data-cat="dry">Dry Waste</li>
+        <li data-cat="ewaste">E-waste</li>
+        <li data-cat="hazard">Hazardous Waste</li>
+      </ul>
+
+      <div class="ai-stage">
+
+        <!-- 1. Gallery upload -->
+        <div id="uploadPanel" class="ai-panel">
+          <input type="file" id="wasteImage" class="ai-file" accept="image/*">
+          <label for="wasteImage" class="ai-dropzone" id="dropzone">
+            <span class="ai-drop-icon" aria-hidden="true">&#128444;&#65039;</span>
+            <span class="ai-drop-title" id="chooseLabel">Choose from gallery</span>
+            <small>or drag &amp; drop a JPG, PNG or WebP photo here</small>
+          </label>
+          <button type="button" class="ai-ghost" id="removeImageBtn" hidden>&#10005; Remove image</button>
+        </div>
+
+        <!-- 2. Live camera -->
+        <div id="cameraPanel" class="ai-panel" hidden>
+          <div class="ai-video-wrap">
+            <video id="cameraVideo" playsinline muted autoplay></video>
+            <div class="ai-video-placeholder" id="cameraPlaceholder">
+              <span aria-hidden="true">&#128247;</span>
+              Camera is off
+            </div>
+            <span class="ai-live-dot" id="liveDot" hidden>LIVE</span>
+          </div>
+          <div class="ai-row">
+            <button type="button" class="ai-soft" id="startCameraBtn">&#9654; Start Camera</button>
+            <button type="button" class="ai-ghost" id="stopCameraBtn" disabled>&#9632; Stop Camera</button>
+          </div>
+          <p class="ai-hint" id="cameraStatus">Your browser will ask for camera permission after you click Start Camera.</p>
+        </div>
+
+        <figure class="ai-preview-box">
+          <img id="preview" alt="Selected waste image preview" hidden>
+          <figcaption id="previewCaption" hidden></figcaption>
+        </figure>
+
+        <p id="message" class="ai-message" aria-live="polite">Your result will appear here.</p>
+      </div>
+    </section>
+
+    <!-- Result + disposal instructions. data-category drives the accent colour. -->
+    <section class="ai-results" id="resultCard" data-category="none" aria-label="AI result">
+      <article class="ai-card ai-result">
+        <h2>Waste Analysis Result</h2>
+
+        <p class="ai-label">Predicted category</p>
+        <p class="ai-category"><span id="category">Not analyzed yet</span></p>
+
+        <p class="ai-label">Confidence: <span id="confidence">--</span></p>
+        <div class="ai-meter" role="progressbar" aria-label="Prediction confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidenceMeter">
+          <div class="ai-meter-fill" id="confidenceBar"></div>
+        </div>
+
+        <div class="ai-alert ai-alert-low" id="lowConfidence" role="alert" hidden>
+          <strong>&#9888;&#65039; Low confidence</strong>
+          <span id="lowConfidenceText"></span>
+        </div>
+
+        <div id="breakdownWrap" hidden>
+          <h3>All category scores</h3>
+          <ul class="ai-breakdown" id="breakdown"></ul>
+        </div>
+      </article>
+
+      <article class="ai-card ai-disposal">
+        <h2>Disposal Instructions</h2>
+        <p id="instructions">Upload an image or use the camera to see disposal guidance.</p>
+        <ul class="ai-tips" id="tipsList" hidden></ul>
+
+        <div class="ai-alert ai-alert-safety" id="safetyBox" hidden>
+          <strong>&#128737;&#65039; Safety warning</strong>
+          <span id="safetyText"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Nearby collection points (map logic lives in script.js) -->
+    <section class="ai-card ai-map-card">
+      <h2>Nearby Waste Collection Points</h2>
+      <p>Use your location to search for mapped recycling points.</p>
+      <button class="ai-go ai-go-inline" id="findCentersBtn" type="button">&#128205; Find Nearby Centers</button>
+      <p id="mapMessage" class="ai-hint">Click the button to find your location.</p>
+      <div id="map"></div>
+      <p><a class="ai-link" href="centres.html">Open the separate disposal-centre page &rarr;</a></p>
+    </section>
+
+  </main>
+
+  <!-- WASTEWISE FOOTER (same on every page) -->
+  <footer class="ww-footer">
+    <div class="ww-footer-grid">
+
+      <div class="ww-footer-about">
+        <a href="index.html" class="ww-footer-logo">&#9851; WasteWise</a>
+        <p>Making waste management smarter and more sustainable for a cleaner, greener future.</p>
+        <span class="ww-footer-tag">Small Actions. Big Impact.</span>
+      </div>
+
+      <div class="ww-footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn Segregation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="ai.html">AI Identifier</a>
+        <a href="dashboard.html">Impact Dashboard</a>
+        <a href="centres.html">Find Disposal Centre</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="ww-footer-contact">
+        <h3>Contact Us</h3>
+        <p><span>&#9993;</span> Get in touch through our Contact Us page.</p>
+        <a href="contact.html" class="ww-contact-link">Send Us a Message &rarr;</a>
+      </div>
+
+      <div class="ww-footer-social">
+        <h3>Follow Our Mission</h3>
+        <p>Stay inspired to make our planet cleaner.</p>
+        <div class="ww-social-icons">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        </div>
+        <h4>Join the Green Movement</h4>
+        <p class="ww-newsletter-note">Test your knowledge with the quiz and learn how to segregate waste correctly.</p>
+        <a href="quiz.html" class="ww-newsletter-btn">Take the Quiz &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="ww-footer-bottom">
+      <p>&copy; 2026 WasteWise. All rights reserved.</p>
+      <p>Designed for a cleaner and greener future <span>&#9829;</span></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
